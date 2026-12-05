@@ -1449,6 +1449,9 @@ a.catbar__item:hover {
 .tile__logo,
 .recent__logo {
   display: grid;
+  /* 轨道锁死成方框大小，瘦高的图（比如万智牌那张）才会被 contain 缩进框里，
+     不然 img 的 height:100% 会按图片自己的高度撑开，下半截被裁掉 */
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   place-items: center;
   width: 100%;
   height: 100%;
@@ -1473,6 +1476,12 @@ a.catbar__item:hover {
 
 .tile:hover .tile__logo img {
   opacity: 1;
+}
+
+/* 万智牌那张是瘦高的鹏洛客标志，按默认留白缩进方框会显得太小，单独少留点白 */
+.tile__logo:has(img[src*="mtg"]),
+.recent__logo:has(img[src*="mtg"]) {
+  padding: 9%;
 }
 
 /* 没有封面也没有填充图时，退回标签文字 */
