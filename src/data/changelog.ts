@@ -25,20 +25,20 @@ export const CHANGELOG: LogEntry[] = [
     date: "2026-12-05",
     kind: "feature",
     zh: {
-      title: "开了一家（虚构的）餐厅",
+      title: "开了一家餐厅",
       items: [
         "站名叫 Buffet Infinity，就新开了 /buffet，导航栏多了「餐厅」。",
-        "有店面、地图、价格、菜单、饮品吧和用餐须知，地址和电话沿用页脚那套虚构信息。",
-        "店面和十八道菜、饮品配了照片（AI 生成），地图是手绘的 SVG，跟着明暗主题换色，路名跟着中/EN 切换。",
+        "有店面、地图、价格、菜单、饮品吧和用餐须知，地址和电话和页脚一致。",
+        "店面和十八道菜、饮品配了照片，地图是手绘的 SVG，跟着明暗主题换色，路名跟着中/EN 切换。",
         "导航项变多了，手机上导航栏改成可以左右滑动，不会再把「关于」挤出屏幕。",
       ],
     },
     en: {
-      title: "Opened a (fictional) restaurant",
+      title: "Opened a restaurant",
       items: [
         "The site is called Buffet Infinity, so there is now a /buffet page, linked as Restaurant in the nav.",
-        "Storefront, map, prices, menu, drinks bar and house rules, reusing the made-up address and phone number from the footer.",
-        "The storefront and all eighteen dishes and drinks have photos (AI-generated). The map is a hand-drawn SVG that follows the light and dark themes, and its street names switch with the language toggle.",
+        "Storefront, map, prices, menu, drinks bar and house rules, with the same address and phone number as the footer.",
+        "The storefront and all eighteen dishes and drinks have photos. The map is a hand-drawn SVG that follows the light and dark themes, and its street names switch with the language toggle.",
         "With one more nav item, the nav bar now scrolls sideways on phones instead of pushing About off the screen.",
       ],
     },
