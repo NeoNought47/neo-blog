@@ -48,6 +48,7 @@ const fallbacks = import.meta.glob<{ default: ImageMetadata }>(
 const FALLBACK_BY_TAG: Record<string, string> = {
   Cybersecurity: "cybersecurity",
   Linux: "linux",
+  "Magic the Gathering": "mtg",
 };
 
 /** 按文章标签的先后顺序找第一个挂得上的 */

@@ -23,6 +23,18 @@ export const KIND_LABEL: Record<LogKind, { zh: string; en: string }> = {
 export const CHANGELOG: LogEntry[] = [
   {
     date: "2026-12-05",
+    kind: "image",
+    zh: {
+      title: "万智牌文章的填充图",
+      items: ["没有配图的万智牌文章，在首页方格和侧栏里会垫一张熔岩纹理的鹏洛客标志，和网络安全、Linux 那两张一样。"],
+    },
+    en: {
+      title: "Fallback art for Magic posts",
+      items: ["Magic: The Gathering posts without images now show a lava-textured planeswalker symbol in the homepage tiles and sidebar, like the Cybersecurity and Linux ones."],
+    },
+  },
+  {
+    date: "2026-12-05",
     kind: "feature",
     zh: {
       title: "开了一家餐厅",
