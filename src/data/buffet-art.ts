@@ -4,7 +4,7 @@
  * 地图上的文字用 .i18n 的 <text>，跟着中/EN 切换；底色和线条用站点的 CSS 变量，跟着明暗主题走。
  */
 
-/** 地图：虚构街区，只有 Huntington Ave 是真路名 */
+/** 地图：虚构街区，路名全是编的 */
 const label = (x: number, y: number, zh: string, en: string, opts = "") => `
   <text x="${x}" y="${y}" ${opts} class="i18n" data-lang="zh">${zh}</text>
   <text x="${x}" y="${y}" ${opts} class="i18n" data-lang="en">${en}</text>`;
@@ -35,7 +35,7 @@ export const MAP = `
   <path d="M0 175 H800" stroke="var(--accent-3)" stroke-width="2" stroke-dasharray="14 12" opacity=".7"/>
 
   <g font-family="ui-rounded, sans-serif" font-size="13" fill="var(--text-muted)">
-    ${label(24, 168, "Huntington Avenue", "Huntington Avenue", 'font-weight="700"')}
+    ${label(24, 168, "Kestrel Street", "Kestrel Street", 'font-weight="700"')}
     ${label(24, 259, "续盘街", "Refill Street")}
     ${label(210, 452, "加饭路", "Second Helping Rd", 'transform="rotate(-90 210 452)"')}
     ${label(440, 452, "甜品巷", "Dessert Lane", 'transform="rotate(-90 440 452)"')}
@@ -54,7 +54,7 @@ export const MAP = `
   <circle cx="330" cy="175" r="15" fill="var(--bg)" stroke="#5fa84a" stroke-width="3"/>
   <text x="330" y="180" text-anchor="middle" font-family="ui-rounded, sans-serif" font-size="14" font-weight="800" fill="#5fa84a">T</text>
   <g font-family="ui-rounded, sans-serif" font-size="12" fill="var(--text-muted)">
-    ${label(352, 210, "无限站（绿线）", "Infinity Stn (Green Line)")}
+    ${label(352, 210, "Kestrel Square 站（绿线）", "Kestrel Square (Green Line)")}
   </g>
 
   <!-- 店 -->
