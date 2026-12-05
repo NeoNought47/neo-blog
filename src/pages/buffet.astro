@@ -370,13 +370,6 @@ const rules = [
         {rules.map((r) => <li><T zh={r.zh} en={r.en} /></li>)}
       </ol>
     </section>
-
-    <p class="bf-disclaimer">
-      <T
-        zh="本店纯属虚构。门牌号不存在，电话是影视作品专用的 555 号段，打不通；菜和价格都是编的，照片是 AI 生成的。真正在这里营业的，只有这个博客。"
-        en="This restaurant is entirely fictional. The street number doesn't exist, the phone uses the 555 range reserved for fiction, every dish and price is made up, and the photos are AI-generated. The only thing actually open here is this blog."
-      />
-    </p>
   </div>
 </Base>
 
@@ -646,15 +639,6 @@ const rules = [
   .bf-rules li::marker {
     color: var(--accent);
     font-weight: 700;
-  }
-
-  .bf-disclaimer {
-    margin: 3.5rem auto 0;
-    max-width: 60ch;
-    text-align: center;
-    color: var(--text-faint);
-    font-size: 0.85rem;
-    line-height: 1.7;
   }
 
   @media (max-width: 760px) {
