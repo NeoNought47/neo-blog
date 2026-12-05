@@ -3328,8 +3328,19 @@ html.js .tilt.in.is-tilting {
     width: min(100% - 1.75rem, var(--page));
   }
 
+  /* 导航项放不下时整条可以左右滑，不把最右边的挤出屏幕 */
   .nav__inner {
     gap: 0.8rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .nav__inner::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav__inner > * {
+    flex-shrink: 0;
   }
 
   .nav__link {

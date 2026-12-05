@@ -1,0 +1,668 @@
+---
+/**
+ * /buffet：站名叫 Buffet Infinity，就真给它编一家店。
+ * 全部是虚构的：地址门牌不存在，电话是 555-01xx 虚构号段（和页脚同一套），
+ * 菜和价格也是编的。店面和菜品照片是 AI 生成的，放在 src/assets/buffet/；
+ * 地图是手绘 SVG，在 src/data/buffet-art.ts。
+ */
+import Base from "../layouts/Base.astro";
+import T from "../components/T.astro";
+import { SITE } from "../consts";
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import { MAP } from "../data/buffet-art";
+import storefront from "../assets/buffet/storefront.png";
+
+/** src/assets/buffet/<art>.png */
+const PHOTOS = import.meta.glob<{ default: ImageMetadata }>("../assets/buffet/*.png", { eager: true });
+const photo = (art: string) => PHOTOS[`../assets/buffet/${art}.png`].default;
+
+type Dish = {
+  art: string;
+  zh: string;
+  en: string;
+  descZh: string;
+  descEn: string;
+  tags?: ("hot" | "veg" | "sig" | "new" | "cold")[];
+};
+
+const TAG = {
+  hot: { zh: "辣", en: "Spicy" },
+  veg: { zh: "素", en: "Veggie" },
+  sig: { zh: "招牌", en: "Signature" },
+  new: { zh: "新品", en: "New" },
+  cold: { zh: "冰", en: "Iced" },
+};
+
+const food: { zh: string; en: string; dishes: Dish[] }[] = [
+  {
+    zh: "热菜档",
+    en: "Hot Counter",
+    dishes: [
+      {
+        art: "hongshao",
+        zh: "无限红烧肉",
+        en: "Infinite Braised Pork",
+        descZh: "五花肉小火焖四个小时，肥瘦三层，筷子一夹就散。锅永远不会空。",
+        descEn: "Pork belly braised low for four hours until it falls apart. The pot is never allowed to run empty.",
+        tags: ["sig"],
+      },
+      {
+        art: "ribs",
+        zh: "黑椒牛仔骨",
+        en: "Black Pepper Short Ribs",
+        descZh: "现煎现切，黑椒现磨，铁板端出来的时候还在滋滋响。",
+        descEn: "Seared to order with freshly cracked pepper, still sizzling when the iron plate lands.",
+      },
+      {
+        art: "mapo",
+        zh: "麻婆豆腐",
+        en: "Mapo Tofu",
+        descZh: "花椒是自家炒的，麻到嘴唇发抖。配白饭可以多吃两碗，反正不要钱。",
+        descEn: "House-roasted Sichuan pepper, numbing enough to make your lips tremble. Best with rice, which is also free.",
+        tags: ["hot"],
+      },
+      {
+        art: "shrimp",
+        zh: "蒜蓉粉丝蒸虾",
+        en: "Garlic Steamed Prawns",
+        descZh: "开背大虾铺在粉丝上，蒜蓉炸到金黄，粉丝吸饱了虾汁。",
+        descEn: "Butterflied prawns on glass noodles under golden fried garlic. The noodles soak up all the juice.",
+      },
+    ],
+  },
+  {
+    zh: "寿司刺身吧",
+    en: "Sushi & Sashimi Bar",
+    dishes: [
+      {
+        art: "salmon",
+        zh: "厚切三文鱼",
+        en: "Thick-cut Salmon",
+        descZh: "每片切到一厘米厚，师傅看你拿了三次以后会主动多切几片。",
+        descEn: "Sliced a full centimetre thick. After your third trip the chef starts cutting extra for you.",
+        tags: ["cold"],
+      },
+      {
+        art: "eelroll",
+        zh: "鳗鱼牛油果卷",
+        en: "Eel & Avocado Roll",
+        descZh: "烤鳗鱼刷两遍酱，配黄瓜和蟹籽，一口一个刚刚好。",
+        descEn: "Grilled eel glazed twice, with cucumber and roe. Exactly one bite each.",
+        tags: ["new"],
+      },
+    ],
+  },
+  {
+    zh: "炭烤与面档",
+    en: "Grill & Noodles",
+    dishes: [
+      {
+        art: "skewers",
+        zh: "孜然羊肉串",
+        en: "Cumin Lamb Skewers",
+        descZh: "肥瘦相间，炭火现烤，孜然和辣椒面自己撒，想撒多少撒多少。",
+        descEn: "Fat and lean alternating, grilled over charcoal. Season with cumin and chilli yourself, as much as you dare.",
+        tags: ["hot"],
+      },
+      {
+        art: "noodles",
+        zh: "现拉牛肉面",
+        en: "Hand-pulled Beef Noodles",
+        descZh: "面是窗口现拉的，粗细自己选。汤底熬一整夜，牛肉片铺满。",
+        descEn: "Pulled at the window to the thickness you pick, in a broth simmered overnight and covered in beef.",
+        tags: ["sig"],
+      },
+    ],
+  },
+  {
+    zh: "甜品台",
+    en: "Dessert Table",
+    dishes: [
+      {
+        art: "crepe",
+        zh: "抹茶千层",
+        en: "Matcha Mille Crêpe",
+        descZh: "二十层薄饼夹二十层奶油，抹茶不甜，可以理直气壮多拿一块。",
+        descEn: "Twenty crêpes, twenty layers of cream. The matcha isn't sweet, so a second slice is justified.",
+        tags: ["veg"],
+      },
+      {
+        art: "lava",
+        zh: "熔岩巧克力",
+        en: "Molten Chocolate Cake",
+        descZh: "每十分钟出一炉，切开会流心。错过这一炉就等下一炉。",
+        descEn: "A fresh batch every ten minutes, molten in the middle. Miss one and the next is already in the oven.",
+        tags: ["veg"],
+      },
+      {
+        art: "icecream",
+        zh: "无限球冰淇淋",
+        en: "Unlimited Scoops",
+        descZh: "十二种口味自己挖，球数没有上限，碗的大小有。",
+        descEn: "Twelve flavours, scoop your own. No limit on scoops, only on the size of the bowl.",
+        tags: ["veg", "cold"],
+      },
+      {
+        art: "mango",
+        zh: "芒果糯米饭",
+        en: "Mango Sticky Rice",
+        descZh: "椰浆糯米配当季芒果，淋一勺咸椰奶，甜咸刚好。",
+        descEn: "Coconut sticky rice with ripe mango and a spoon of salted coconut cream.",
+        tags: ["veg"],
+      },
+    ],
+  },
+];
+
+const drinks: Dish[] = [
+  {
+    art: "coffee",
+    zh: "手冲咖啡",
+    en: "Pour-over Coffee",
+    descZh: "吃撑了来一杯，号称能帮你再吃一轮。",
+    descEn: "Allegedly makes room for one more round.",
+  },
+  {
+    art: "lemontea",
+    zh: "暴打柠檬茶",
+    en: "Smashed Lemon Tea",
+    descZh: "整颗柠檬捶碎，酸到解腻。",
+    descEn: "A whole lemon, smashed. Sour enough to cut through anything.",
+    tags: ["cold"],
+  },
+  {
+    art: "bubbletea",
+    zh: "珍珠奶茶",
+    en: "Bubble Milk Tea",
+    descZh: "珍珠每小时现煮，糖度自己按。",
+    descEn: "Pearls cooked fresh every hour. Sugar level is your problem.",
+    tags: ["sig", "cold"],
+  },
+  {
+    art: "watermelon",
+    zh: "鲜榨西瓜汁",
+    en: "Fresh Watermelon Juice",
+    descZh: "不加水不加糖，只有西瓜。",
+    descEn: "No water, no sugar, only watermelon.",
+    tags: ["cold"],
+  },
+  {
+    art: "mojito",
+    zh: "无酒精莫吉托",
+    en: "Virgin Mojito",
+    descZh: "薄荷和青柠现捣，配吃到一半的烤串。",
+    descEn: "Muddled mint and lime, ideal halfway through the skewers.",
+    tags: ["cold", "new"],
+  },
+  {
+    art: "cocoa",
+    zh: "棉花糖热可可",
+    en: "Marshmallow Hot Cocoa",
+    descZh: "棉花糖放几块随你，冬天限定。",
+    descEn: "As many marshmallows as you like. Winter only.",
+  },
+];
+
+const prices = [
+  { zh: "早午餐", en: "Brunch", timeZh: "06:00 – 11:00", timeEn: "6 am – 11 am", price: "$18.88" },
+  { zh: "午市", en: "Lunch", timeZh: "11:00 – 16:00", timeEn: "11 am – 4 pm", price: "$28.88" },
+  { zh: "晚市", en: "Dinner", timeZh: "16:00 – 22:00", timeEn: "4 pm – 10 pm", price: "$38.88", hot: true },
+  { zh: "深夜场", en: "Late Night", timeZh: "22:00 – 06:00", timeEn: "10 pm – 6 am", price: "$22.22" },
+];
+
+const facts = [
+  { k: { zh: "地址", en: "Address" }, v: { zh: SITE.shop.address, en: SITE.shop.address } },
+  { k: { zh: "电话", en: "Phone" }, v: { zh: SITE.shop.phone, en: SITE.shop.phone } },
+  { k: { zh: "营业时间", en: "Hours" }, v: { zh: "全年无休，24 小时", en: "Every day, 24 hours" } },
+  { k: { zh: "座位", en: "Seats" }, v: { zh: "220 座，含 8 个包间", en: "220 seats, 8 private rooms" } },
+  { k: { zh: "菜品", en: "Dishes" }, v: { zh: "常驻 180 道，每天轮换 20 道", en: "180 regulars, 20 rotating daily" } },
+  { k: { zh: "交通", en: "Getting here" }, v: { zh: "绿线无限站出站右转 200 米", en: "200 m right from Infinity Stn, Green Line" } },
+];
+
+const rules = [
+  {
+    zh: "用餐不限时。真的不限，我们见过有人从早午餐吃到深夜场。",
+    en: "No time limit. Truly none. We have seen people go from brunch straight into late night.",
+  },
+  {
+    zh: "剩菜超过一盘，收 $∞ 浪费费。具体多少我们也算不出来，所以请吃完。",
+    en: "Leave more than a plate of food and the waste fee is $∞. We can't compute it either, so please finish.",
+  },
+  {
+    zh: "不能打包。打包盒仓库就在对面，但那是给隔壁店用的。",
+    en: "No takeaway. The takeout box depot across the street belongs to someone else.",
+  },
+  {
+    zh: "身高 1.2 米以下儿童免费，1.2 米到 1.4 米半价。量身高的尺子在门口，踮脚不算。",
+    en: "Kids under 1.2 m eat free, 1.2 to 1.4 m half price. The ruler is by the door. Tiptoes don't count.",
+  },
+  {
+    zh: "生日当天凭证件免单，并赠送一份只有一层的千层。",
+    en: "Free meal on your birthday with ID, plus a mille crêpe with exactly one layer.",
+  },
+];
+---
+
+<Base title="餐厅" description="Neo's Buffet Infinity 本店：地址、营业时间、菜单和价格。纯属虚构。">
+  <section class="hero page bf-hero">
+    <span class="hero__eyebrow"><T zh="本店介绍" en="About the restaurant" /></span>
+    <h1 class="hero__title">Buffet <em>Infinity</em></h1>
+    <p class="hero__sub">
+      <T
+        zh="一次付钱，无限续盘。热菜、寿司、炭烤、面、甜品和饮品，一共一百八十道，全天二十四小时不打烊。"
+        en="Pay once, refill forever. Hot dishes, sushi, grill, noodles, desserts and drinks, 180 in all, open around the clock."
+      />
+    </p>
+  </section>
+
+  <div class="page bf">
+    <figure class="bf-card bf-store reveal">
+      <Image src={storefront} alt="Buffet Infinity 店面夜景" widths={[640, 1024, 1600]} sizes="(max-width: 1180px) 100vw, 1180px" loading="eager" />
+    </figure>
+
+    <section class="bf-section">
+      <h2 class="bf-h2"><T zh="店铺信息" en="The Basics" /></h2>
+      <dl class="bf-facts">
+        {
+          facts.map((f) => (
+            <div class="bf-fact reveal">
+              <dt><T zh={f.k.zh} en={f.k.en} /></dt>
+              <dd><T zh={f.v.zh} en={f.v.en} /></dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+
+    <section class="bf-section">
+      <h2 class="bf-h2"><T zh="怎么来" en="Find Us" /></h2>
+      <div class="bf-map-wrap">
+        <figure class="bf-card bf-map reveal" set:html={MAP} />
+        <div class="bf-card bf-directions reveal">
+          <h3><T zh="地铁" en="By subway" /></h3>
+          <p><T zh="绿线坐到「无限站」，出站右转，沿 Huntington Ave 走 200 米，看到红白条纹雨棚就是。" en="Green Line to Infinity Station, turn right and walk 200 m along Huntington Ave. Look for the red-and-white awning." /></p>
+          <h3><T zh="开车" en="By car" /></h3>
+          <p><T zh="对面就是无限停车场，凭小票停车不限时，和吃饭一样。" en="Infinity Parking is right across the road. Free with your receipt and, like the food, no time limit." /></p>
+          <h3><T zh="饭后" en="Afterwards" /></h3>
+          <p><T zh="往南穿过肉汁公园散步消食，或者直接去午睡旅馆。" en="Walk it off through Gravy Park to the south, or head straight to the Food Coma Inn." /></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="bf-section">
+      <h2 class="bf-h2"><T zh="价格" en="Prices" /></h2>
+      <p class="bf-lead"><T zh="每位，含所有菜品和饮品，按入座时间计价。" en="Per person, every dish and drink included, priced by when you sit down." /></p>
+      <div class="bf-prices">
+        {
+          prices.map((p) => (
+            <div class={`bf-card bf-price reveal${p.hot ? " bf-price--hot" : ""}`}>
+              <span class="bf-price__name"><T zh={p.zh} en={p.en} /></span>
+              <b class="bf-price__num">{p.price}</b>
+              <span class="bf-price__time"><T zh={p.timeZh} en={p.timeEn} /></span>
+              {p.hot && <span class="bf-badge"><T zh="生蚝限时" en="+ Oysters" /></span>}
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="bf-section">
+      <h2 class="bf-h2"><T zh="菜单" en="On the Line" /></h2>
+      <p class="bf-lead"><T zh="这里只放每个档口的代表菜，到店还有一百六十多道。" en="Just the headliners from each station. Another 160-odd dishes are waiting in person." /></p>
+      {
+        food.map((zone) => (
+          <div class="bf-zone">
+            <h3 class="bf-zone__title"><T zh={zone.zh} en={zone.en} /></h3>
+            <div class="bf-grid">
+              {zone.dishes.map((d) => (
+                <article class="bf-card bf-dish reveal">
+                  <div class="bf-dish__art"><Image src={photo(d.art)} alt={d.zh} widths={[320, 520]} sizes="(max-width: 640px) 90vw, 280px" /></div>
+                  <div class="bf-dish__body">
+                    <h4>
+                      <T zh={d.zh} en={d.en} />
+                    </h4>
+                    <p><T zh={d.descZh} en={d.descEn} /></p>
+                    {d.tags && (
+                      <div class="bf-tags">
+                        {d.tags.map((t) => (
+                          <span class={`bf-tag bf-tag--${t}`}><T zh={TAG[t].zh} en={TAG[t].en} /></span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        ))
+      }
+    </section>
+
+    <section class="bf-section">
+      <h2 class="bf-h2"><T zh="饮品吧" en="Drinks Bar" /></h2>
+      <p class="bf-lead"><T zh="饮品机和现调吧台都在甜品台旁边，同样不限量。" en="Machines and a mixing bar next to the desserts. Also unlimited." /></p>
+      <div class="bf-grid bf-grid--drinks">
+        {
+          drinks.map((d) => (
+            <article class="bf-card bf-dish bf-dish--drink reveal">
+              <div class="bf-dish__art"><Image src={photo(d.art)} alt={d.zh} widths={[320, 520]} sizes="(max-width: 640px) 90vw, 280px" /></div>
+              <div class="bf-dish__body">
+                <h4><T zh={d.zh} en={d.en} /></h4>
+                <p><T zh={d.descZh} en={d.descEn} /></p>
+                {d.tags && (
+                  <div class="bf-tags">
+                    {d.tags.map((t) => (
+                      <span class={`bf-tag bf-tag--${t}`}><T zh={TAG[t].zh} en={TAG[t].en} /></span>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="bf-section">
+      <h2 class="bf-h2"><T zh="用餐须知" en="House Rules" /></h2>
+      <ol class="bf-card bf-rules reveal">
+        {rules.map((r) => <li><T zh={r.zh} en={r.en} /></li>)}
+      </ol>
+    </section>
+
+    <p class="bf-disclaimer">
+      <T
+        zh="本店纯属虚构。门牌号不存在，电话是影视作品专用的 555 号段，打不通；菜和价格都是编的，照片是 AI 生成的。真正在这里营业的，只有这个博客。"
+        en="This restaurant is entirely fictional. The street number doesn't exist, the phone uses the 555 range reserved for fiction, every dish and price is made up, and the photos are AI-generated. The only thing actually open here is this blog."
+      />
+    </p>
+  </div>
+</Base>
+
+<style>
+  .bf-hero {
+    padding-bottom: 2rem;
+  }
+  .bf {
+    padding-bottom: 4rem;
+  }
+
+  .bf-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.038), rgba(255, 255, 255, 0.012));
+    backdrop-filter: blur(30px) saturate(190%);
+    -webkit-backdrop-filter: blur(30px) saturate(190%);
+    box-shadow: var(--gloss), var(--shadow-md);
+  }
+
+  .bf-store {
+    margin: 0;
+    overflow: hidden;
+    line-height: 0;
+  }
+  .bf-store :global(img) {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .bf-section {
+    margin-top: 4rem;
+  }
+  .bf-h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 3.4vw, 2.2rem);
+    font-weight: 600;
+    color: var(--accent);
+    text-shadow: 0.05em 0.05em 0 var(--accent-2);
+    margin: 0 0 0.6rem;
+  }
+  .bf-lead {
+    color: var(--text-muted);
+    margin: 0 0 1.4rem;
+  }
+
+  /* 店铺信息 */
+  .bf-facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 0.9rem;
+    margin: 1.2rem 0 0;
+  }
+  .bf-fact {
+    padding: 1rem 1.2rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  .bf-fact dt {
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+  }
+  .bf-fact dd {
+    margin: 0.3rem 0 0;
+    color: var(--text);
+  }
+
+  /* 地图 */
+  .bf-map-wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    gap: 1rem;
+    margin-top: 1.2rem;
+  }
+  .bf-map {
+    margin: 0;
+    overflow: hidden;
+    line-height: 0;
+  }
+  .bf-map :global(svg) {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .bf-directions {
+    padding: 1.3rem 1.4rem;
+  }
+  .bf-directions h3 {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    margin: 0 0 0.25rem;
+    color: var(--accent-3);
+  }
+  .bf-directions h3:not(:first-child) {
+    margin-top: 1rem;
+  }
+  .bf-directions p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.93rem;
+    line-height: 1.7;
+  }
+
+  /* 价格 */
+  .bf-prices {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+  }
+  .bf-price {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 1.3rem 1.4rem;
+  }
+  .bf-price--hot {
+    box-shadow: var(--gloss), var(--glow);
+    border-color: color-mix(in srgb, var(--accent) 50%, transparent);
+  }
+  .bf-price__name {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+  .bf-price__num {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    color: var(--text);
+    letter-spacing: -0.02em;
+  }
+  .bf-price__time {
+    color: var(--text-faint);
+    font-size: 0.85rem;
+  }
+  .bf-badge {
+    position: absolute;
+    top: 0.9rem;
+    right: 0.9rem;
+    font-size: 0.72rem;
+    padding: 0.15rem 0.55rem;
+    border-radius: 100px;
+    background: var(--accent);
+    color: #fff;
+  }
+
+  /* 菜单 */
+  .bf-zone + .bf-zone {
+    margin-top: 2.4rem;
+  }
+  .bf-zone__title {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    color: var(--text);
+    margin: 0 0 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .bf-zone__title::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+  .bf-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1rem;
+  }
+  /* 六杯饮品排成 3 × 2，免得最后一行剩一杯 */
+  .bf-grid--drinks {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  @media (max-width: 900px) {
+    .bf-grid--drinks {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .bf-dish {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+  }
+  .bf-dish:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--gloss), var(--shadow-lg);
+  }
+  .bf-dish__art {
+    aspect-ratio: 1;
+    overflow: hidden;
+  }
+  .bf-dish__art :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s var(--ease);
+  }
+  .bf-dish:hover .bf-dish__art :global(img) {
+    transform: scale(1.06);
+  }
+  .bf-dish__body {
+    padding: 1rem 1.2rem 1.25rem;
+  }
+  .bf-dish__body h4 {
+    font-family: var(--font-display);
+    font-size: 1.08rem;
+    margin: 0 0 0.35rem;
+    color: var(--text);
+  }
+  .bf-dish__body p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    line-height: 1.65;
+  }
+  .bf-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: 0.7rem;
+  }
+  .bf-tag {
+    font-size: 0.72rem;
+    padding: 0.1rem 0.55rem;
+    border-radius: 100px;
+    border: 1px solid var(--border-strong);
+    color: var(--text-muted);
+  }
+  .bf-tag--hot {
+    color: #ff7a5c;
+    border-color: rgba(255, 122, 92, 0.5);
+  }
+  .bf-tag--sig {
+    color: var(--accent-3);
+    border-color: color-mix(in srgb, var(--accent-3) 55%, transparent);
+  }
+  .bf-tag--veg {
+    color: #7cc26a;
+    border-color: rgba(124, 194, 106, 0.5);
+  }
+  .bf-tag--cold {
+    color: #6fb6e0;
+    border-color: rgba(111, 182, 224, 0.5);
+  }
+  .bf-tag--new {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: transparent;
+  }
+
+  /* 须知 */
+  .bf-rules {
+    margin: 1.2rem 0 0;
+    padding: 1.4rem 1.6rem 1.4rem 3rem;
+    color: var(--text-muted);
+    line-height: 1.8;
+  }
+  .bf-rules li + li {
+    margin-top: 0.5rem;
+  }
+  .bf-rules li::marker {
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .bf-disclaimer {
+    margin: 3.5rem auto 0;
+    max-width: 60ch;
+    text-align: center;
+    color: var(--text-faint);
+    font-size: 0.85rem;
+    line-height: 1.7;
+  }
+
+  @media (max-width: 760px) {
+    .bf-map-wrap {
+      grid-template-columns: 1fr;
+    }
+    .bf-section {
+      margin-top: 3rem;
+    }
+  }
+</style>

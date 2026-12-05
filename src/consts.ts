@@ -21,6 +21,7 @@ export const SITE = {
     { href: "/archive", label: "归档", labelEn: "Archive" },
     { href: "/tags", label: "标签", labelEn: "Tags" },
     { href: "/music", label: "音乐", labelEn: "Music" },
+    { href: "/buffet", label: "餐厅", labelEn: "Restaurant" },
     { href: "/about", label: "关于", labelEn: "About" },
   ],
 } as const;
