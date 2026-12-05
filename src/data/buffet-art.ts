@@ -36,25 +36,25 @@ export const MAP = `
 
   <g font-family="ui-rounded, sans-serif" font-size="13" fill="var(--text-muted)">
     ${label(24, 168, "Kestrel Street", "Kestrel Street", 'font-weight="700"')}
-    ${label(24, 259, "续盘街", "Refill Street")}
-    ${label(210, 452, "加饭路", "Second Helping Rd", 'transform="rotate(-90 210 452)"')}
-    ${label(440, 452, "甜品巷", "Dessert Lane", 'transform="rotate(-90 440 452)"')}
-    ${label(610, 452, "饱嗝道", "Burp Way", 'transform="rotate(-90 610 452)"')}
+    ${label(24, 259, "Pell Street", "Pell Street")}
+    ${label(210, 452, "Marden Avenue", "Marden Avenue", 'transform="rotate(-90 210 452)"')}
+    ${label(440, 452, "Thorne Place", "Thorne Place", 'transform="rotate(-90 440 452)"')}
+    ${label(610, 452, "Ashby Way", "Ashby Way", 'transform="rotate(-90 610 452)"')}
   </g>
   <g font-family="ui-rounded, sans-serif" font-size="12" fill="var(--text-faint)" text-anchor="middle">
-    ${label(330, 316, "肉汁公园", "Gravy Park")}
-    ${label(115, 90, "无限停车场", "Infinity Parking")}
-    ${label(325, 90, "胃药药房", "Antacid Pharmacy")}
-    ${label(115, 370, "消食健身房", "Digestion Gym")}
-    ${label(530, 370, "打包盒仓库", "Takeout Box Depot")}
-    ${label(700, 370, "午睡旅馆", "Food Coma Inn")}
+    ${label(330, 316, "Ludlow Green 公园", "Ludlow Green")}
+    ${label(115, 90, "Kestrel Square 停车楼", "Kestrel Square Garage")}
+    ${label(325, 90, "Pell Street 药房", "Pell Street Pharmacy")}
+    ${label(115, 370, "Marden 健身房", "Marden Fitness")}
+    ${label(530, 370, "自助洗衣店", "Thorne Laundromat")}
+    ${label(700, 370, "The Ashby 酒店", "The Ashby Hotel")}
   </g>
 
   <!-- 地铁站 -->
   <circle cx="330" cy="175" r="15" fill="var(--bg)" stroke="#5fa84a" stroke-width="3"/>
   <text x="330" y="180" text-anchor="middle" font-family="ui-rounded, sans-serif" font-size="14" font-weight="800" fill="#5fa84a">T</text>
-  <g font-family="ui-rounded, sans-serif" font-size="12" fill="var(--text-muted)">
-    ${label(352, 210, "Kestrel Square 站（绿线）", "Kestrel Square (Green Line)")}
+  <g font-family="ui-rounded, sans-serif" font-size="12" fill="var(--text-muted)" text-anchor="middle">
+    ${label(330, 212, "Kestrel Square 站（绿线）", "Kestrel Square (Green Line)")}
   </g>
 
   <!-- 店 -->
