@@ -44,7 +44,7 @@ https://nmap.org/download.html
 
 https://github.com/robertdavidgraham/masscan
 
-Nmap, Masscan, FOFA 输入IP都能扫描到开放地址（具体命令用的时候搜索）
+Nmap, Masscan, FOFA 输入IP都能扫描到某个 IP 地址上开放的端口，以及端口对应的网络服务（具体命令用的时候搜索）
 
 ### 1.3 端口开放状态
 
