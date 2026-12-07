@@ -22,6 +22,18 @@ export const KIND_LABEL: Record<LogKind, { zh: string; en: string }> = {
 
 export const CHANGELOG: LogEntry[] = [
   {
+    date: "2026-12-06",
+    kind: "look",
+    zh: {
+      title: "搜索结果高亮淡入淡出",
+      items: ["鼠标或方向键在搜索结果之间移动时，高亮和左边的竖线不再一下子跳过去，旧的那条慢慢褪，新的那条慢慢亮。"],
+    },
+    en: {
+      title: "Search highlight fades",
+      items: ["Moving between search results with the mouse or arrow keys now cross-fades the highlight and its left bar instead of snapping."],
+    },
+  },
+  {
     date: "2026-12-05",
     kind: "image",
     zh: {
