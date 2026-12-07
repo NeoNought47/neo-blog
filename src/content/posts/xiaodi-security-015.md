@@ -302,8 +302,16 @@ quake.exe识别软件，就是接入quake的网络空间
 
 https://github.com/360quake/quake_rs
 
- `quake.exe init apikey`
- `quake.exe honeypot 目标`
+```bash
+quake.exe init apikey
+quake.exe honeypot 目标
+```
+
+这个就是使用 Quake 的 API 来查找某个 IP 地址是否具有已知蜜罐特征。比如 `quake.exe honeypot 93.89.146.23`，可能返回：
+
+```text
+Looks like a Kojoney SSH honeypot system!
+```
 
 #### 网络空间
 
