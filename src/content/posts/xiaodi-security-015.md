@@ -150,11 +150,11 @@ Web应用防护系统（也称为：网站应用级入侵防御系统。英文�
 
 常见：
 
-**云WAF**（安全等级最高）：百度安全宝、阿里云盾、华为云、亚马逊云等；国外常见的有 Cloudflare WAF、AWS WAF、Microsoft Azure WAF、Google Cloud Armor、Akamai、Imperva Cloud WAF 等。
+**云WAF**==（安全等级最高）==：百度安全宝、阿里云盾、华为云、亚马逊云等；国外常见的有 Cloudflare WAF、AWS WAF、Microsoft Azure WAF、Google Cloud Armor、Akamai、Imperva Cloud WAF 等。
 
 **硬件WAF**：绿盟、安恒、深信服、知道创宇等公司的商业产品；国外常见的有 F5 Advanced WAF、Fortinet FortiWeb、Barracuda WAF、Imperva、Radware AppWall 等。
 
-**软件WAF**（个人，小中型，灰产没有经济能力）：宝塔、安全狗、D盾、长亭雷池等；国外常见的有 ModSecurity、OWASP CRS、Coraza WAF、open-appsec、NAXSI 等。
+**软件WAF**==（个人，小中型，灰产没有经济能力）==：宝塔、安全狗、D盾、长亭雷池等；国外常见的有 ModSecurity、OWASP CRS、Coraza WAF、open-appsec、NAXSI 等。
 
 **代码级WAF**：开发者自己编写安全规则，通过应用代码、框架中间件或安全库检查请求，防止SQL注入、XSS等攻击，一般与具体业务逻辑结合。在国外语境下通常称为 **In-application WAF、Application-level filtering**，如果具备运行时检测与拦截能力，也可能称为 **RASP（Runtime Application Self-Protection，运行时应用自我保护）**。
 
