@@ -50,7 +50,7 @@ Nmap, Masscan, FOFA 输入IP都能扫描到某个 IP 地址上开放的端口，
 
 > 读懂扫描结果是判断的前提。filtered 往往说明有防火墙，这本身也是关于目标网络结构的重要信息。
 
-开放状态：Close Open Filtered
+开放状态：Close, Open, Filtered
 
 ![](../../assets/posts/xiaodi-security-015/Screenshot-2026-11-15-at-4.42.32-pm.png)
 ⬆️ Nmap扫描之后有三种状态open, close, filtered
