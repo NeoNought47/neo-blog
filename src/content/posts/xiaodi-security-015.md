@@ -170,11 +170,66 @@ https://jmhewang.com/
 https://223.111.128.103:9808/
 https://login.bescloud.huawei.com/
 ```
+
+```text
+$ wafw00f https://jmhewang.com/
+[*] Checking https://jmhewang.com/
+[+] The site https://jmhewang.com/ is behind Safedog (SafeDog) WAF.
+[~] Number of requests: 2
+
+$ wafw00f https://223.111.128.103:9808/
+[*] Checking https://223.111.128.103:9808/
+[+] The site https://223.111.128.103:9808/ is behind 360WangZhanBao (360 Technologies) WAF.
+[~] Number of requests: 2
+```
+可以看出是安全狗和360
+
 2、identywaf
 ```
 https://jmhewang.com/
 http://order-disk.zhaopin.com/
 ```
+
+```text
+$ python3 identYwaf.py https://jmhewang.com/
+[o] initializing handlers...
+[i] checking hostname 'jmhewang.com'...
+[i] running basic heuristic test...
+[i] rejected summary: 200 ('<title>网站防火墙</title>')
+[+] non-blind match: 'Safedog'
+[i] running payload tests... (45/45)
+[=] results: '.xx.xxxxx..xxxxxxxx.xxx.x...x.xxx......x..xxx'
+[=] hardness: hard (60%)
+[=] blocked categories: SQLi, XSS, XPATHi, XXE, PHPi, PT
+[=] signature: '90fa:RVZXu261OEhCWapBYKcPk4JzWOpohM4JiUcMr2RXg1uQJbX3uhdOnthtOj+hX7AA16FcPhJOdLoXo2tKaK99n+i7c4RmkgI2FZjxtDtAeq+c3qA4chW1XaTD'
+[+] blind match: 'Safedog' (100%)
+```
+看得出是安全狗以及更详细的信息。
+
+输出逐行说明：
+
+- `rejected summary: 200 ('<title>网站防火墙</title>')`
+  探测请求被拦截后，服务器返回了一个标题为“网站防火墙”的页面。HTTP 状态码仍是 `200`，但内容实际上是拦截提示页。
+- `non-blind match: 'Safedog'`
+  拦截页面存在安全狗比较明显的特征，因此直接识别为 Safedog。
+- `running payload tests... (45/45)`
+  工具发送了 45 组用于触发 WAF 的测试请求。
+- `results: '.xx.xxxxx...'`
+  每个字符对应一次测试结果，通常 `x` 表示该请求被拦截，`.` 表示没有观察到相同的拦截表现。
+- `hardness: hard (60%)`
+  大约 60% 的测试请求触发了防护，所以工具将其规则严格程度归为 `hard`。这不是网站安全评分，也不代表它能防住 60% 的攻击。
+- `blocked categories: SQLi, XSS, XPATHi, XXE, PHPi, PT`
+  WAF 对这些测试类型表现出了拦截：
+    - SQLi：SQL 注入
+    - XSS：跨站脚本
+    - XPathi：XPath 注入
+    - XXE：XML 外部实体
+    - PHPi：PHP 注入类请求
+    - PT：路径遍历
+- `signature: ...`
+  这是本次响应模式生成的指纹，供工具与数据库中的 WAF 特征进行比较，并非密码、漏洞或攻击代码。
+- `blind match: 'Safedog' (100%)`
+  45 项测试形成的模式与数据库中的安全狗指纹完全匹配。这里的 100% 是指纹匹配度，不是防护成功率。
 
 #### 网络空间识别
 
