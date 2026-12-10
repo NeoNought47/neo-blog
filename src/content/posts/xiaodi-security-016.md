@@ -28,8 +28,7 @@ tags: ["Cybersecurity", "Learning Notes"]
 
 子域名获取真实 IP 失效（加速配置有关系）
 
-[www.xiaodi8.com](http://www.xiaodi8.com)　加速
-bbs.xiaodi8.com　不加速
+[www.xiaodi8.com](http://www.xiaodi8.com) 加速，[bbs.xiaodi8.com](http://bbs.xiaodi8.com) 不加速
 
 bbs这个如果不加速的话就会被找出真实IP
 
