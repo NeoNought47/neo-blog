@@ -202,24 +202,38 @@ curl -I https://www.xiaodi8.com/
 
 **3. 使用 macOS hosts 测试**
 
+hosts 是系统里一个本地的「域名 → IP」对照表，macOS 上在 `/etc/hosts`。电脑解析域名时会先查 hosts，查到了就直接用这里写的 IP，不再去问 DNS。所以在 hosts 里把域名指向候选 IP，浏览器访问这个域名时就会直接连到候选 IP，绕过 CDN。
+
+和 `curl --resolve` 的区别是：hosts 对整台电脑生效，浏览器、curl、ping 都会受影响，测完一定要改回去。
+
 先备份 hosts：
 
 ```bash
 sudo cp /etc/hosts /etc/hosts.backup
 ```
 
-编辑文件：
+用 nano 打开文件。hosts 需要管理员权限才能改，所以要加 `sudo`，它会要求输入开机密码，输入时屏幕上不显示字符，输完按回车就行：
 
 ```bash
 sudo nano /etc/hosts
 ```
 
-先测试第一个 IP，在文件末尾添加：
+打开后能看到系统默认的几行，类似：
+
+```text
+127.0.0.1	localhost
+255.255.255.255	broadcasthost
+::1             localhost
+```
+
+这些不要动。用方向键把光标移到最后一行的末尾，按回车另起一行。先测试第一个 IP，输入：
 
 ```text
 43.129.173.149 xiaodi8.com
 43.129.173.149 www.xiaodi8.com
 ```
+
+每一行的意思是：访问右边这个域名时，直接连左边的 IP。IP 和域名之间用空格或 Tab 隔开都行。两个域名要分别写一行，`xiaodi8.com` 不会自动包含 `www.xiaodi8.com`。
 
 保存并退出：
 
@@ -234,7 +248,16 @@ sudo dscacheutil -flushcache
 sudo killall -HUP mDNSResponder
 ```
 
-现在用浏览器分别打开：
+确认改动已经生效：
+
+```bash
+dscacheutil -q host -a name xiaodi8.com
+ping -c 1 www.xiaodi8.com
+```
+
+两条命令显示的 IP 都应该是刚才写的 `43.129.173.149`。如果还是原来的 IP，检查 hosts 有没有保存成功。注意不要用 `dig` 或 `nslookup` 来确认，它们会直接去问 DNS 服务器，不读 hosts。
+
+浏览器自己也有 DNS 缓存，最好完全退出浏览器再打开，或者开一个无痕窗口。然后分别打开：
 
 ```text
 https://xiaodi8.com
@@ -256,7 +279,7 @@ curl -I https://www.xiaodi8.com
 sudo nano /etc/hosts
 ```
 
-将测试记录改为：
+把刚才加的两行改成下面这样。只改 IP，不要在下面再加两行，否则同一个域名会有两条记录，系统通常只用第一条：
 
 ```text
 203.0.113.20 xiaodi8.com
