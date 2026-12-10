@@ -94,6 +94,151 @@ ping www.zoro9.com和zoro9.com的IP区别
 就在hosts文件里写出47.122.10.150 www.zoro9.com
 但是无法访问**不能直接说明 47.122.10.150 不是源站 IP**，但至少说明它不能以当前方式直接承载 `www.zoro9.com`。
 
+#### 实际操作：交叉验证两个 IP
+
+```text
+xiaodi8.com      当前解析为 43.129.173.149
+www.xiaodi8.com  当前解析为 203.0.113.20
+```
+
+仅在自有或获授权的网站上测试。
+
+**1. 查询两个域名**
+
+```bash
+dig +short xiaodi8.com
+dig +short www.xiaodi8.com
+```
+
+如果想看 CNAME 等完整记录：
+
+```bash
+dig xiaodi8.com
+dig www.xiaodi8.com
+```
+
+**2. 不改 hosts，先交叉测试**
+
+推荐使用 `curl --resolve`。它只临时改变这一条请求，不影响整个系统。
+
+用第一个 IP 测试：
+
+```bash
+curl -I --resolve xiaodi8.com:80:43.129.173.149 \
+  http://xiaodi8.com/
+
+curl -I --resolve www.xiaodi8.com:80:43.129.173.149 \
+  http://www.xiaodi8.com/
+
+curl -I --resolve xiaodi8.com:443:43.129.173.149 \
+  https://xiaodi8.com/
+
+curl -I --resolve www.xiaodi8.com:443:43.129.173.149 \
+  https://www.xiaodi8.com/
+```
+
+用第二个 IP 测试：
+
+```bash
+curl -I --resolve xiaodi8.com:80:203.0.113.20 \
+  http://xiaodi8.com/
+
+curl -I --resolve www.xiaodi8.com:80:203.0.113.20 \
+  http://www.xiaodi8.com/
+
+curl -I --resolve xiaodi8.com:443:203.0.113.20 \
+  https://xiaodi8.com/
+
+curl -I --resolve www.xiaodi8.com:443:203.0.113.20 \
+  https://www.xiaodi8.com/
+```
+
+这样一共是四种组合：
+
+| 请求域名 | 测试 IP |
+|---|---|
+| `xiaodi8.com` | `43.129.173.149` |
+| `www.xiaodi8.com` | `43.129.173.149` |
+| `xiaodi8.com` | `203.0.113.20` |
+| `www.xiaodi8.com` | `203.0.113.20` |
+
+**3. 使用 macOS hosts 测试**
+
+先备份 hosts：
+
+```bash
+sudo cp /etc/hosts /etc/hosts.backup
+```
+
+编辑文件：
+
+```bash
+sudo nano /etc/hosts
+```
+
+先测试第一个 IP，在文件末尾添加：
+
+```text
+43.129.173.149 xiaodi8.com
+43.129.173.149 www.xiaodi8.com
+```
+
+保存并退出：
+
+- 按 `Control + O`
+- 按回车确认
+- 按 `Control + X`
+
+刷新 macOS DNS 缓存：
+
+```bash
+sudo dscacheutil -flushcache
+sudo killall -HUP mDNSResponder
+```
+
+现在用浏览器分别打开：
+
+```text
+https://xiaodi8.com
+https://www.xiaodi8.com
+```
+
+也可以执行：
+
+```bash
+curl -I https://xiaodi8.com
+curl -I https://www.xiaodi8.com
+```
+
+**4. 换成第二个 IP**
+
+再次编辑：
+
+```bash
+sudo nano /etc/hosts
+```
+
+将测试记录改为：
+
+```text
+203.0.113.20 xiaodi8.com
+203.0.113.20 www.xiaodi8.com
+```
+
+再次刷新缓存，然后重复浏览器或 `curl` 测试。
+
+**5. 测试结束后恢复**
+
+可以手动删除添加的两行，或者在确认备份正确后恢复：
+
+```bash
+sudo cp /etc/hosts.backup /etc/hosts
+sudo dscacheutil -flushcache
+sudo killall -HUP mDNSResponder
+```
+
+注意，`203.0.113.20` 属于文档示例地址，实际不会作为这里的有效候选源站。验证时替换成你在授权范围内获得的真实候选 IP。
+
 ## 2. 漏洞回链：使用漏洞来查看真实IP
 
 > 有些漏洞会让服务器主动向外发起连接或输出自身信息，这时暴露出来的就是源站地址。理解这一点，也能明白这类漏洞为什么会削弱 CDN 的隐藏效果。
