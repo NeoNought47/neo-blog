@@ -300,6 +300,147 @@ sudo killall -HUP mDNSResponder
 
 注意，`203.0.113.20` 属于文档示例地址，实际不会作为这里的有效候选源站。验证时替换成你在授权范围内获得的真实候选 IP。
 
+**虚拟示例：一次完整的交叉验证**
+
+下面完全虚拟一个例子。使用保留的文档示例域名和 IP，不对应真实网站。
+
+假设 DNS 查询得到：
+
+```text
+example.com     → 192.0.2.10
+www.example.com → 198.51.100.20
+```
+
+现在把两个域名分别绑定到两个 IP，形成四种组合。
+
+*1. 测试第一个 IP*
+
+```bash
+curl -I --resolve example.com:443:192.0.2.10 \
+  https://example.com/
+
+curl -I --resolve www.example.com:443:192.0.2.10 \
+  https://www.example.com/
+```
+
+假设结果：
+
+```text
+example.com     → HTTP/2 301
+                  location: https://www.example.com/
+
+www.example.com → HTTP/2 200
+```
+
+说明 `192.0.2.10` 能处理这两个域名：
+
+- 访问根域名时跳转到 `www`；
+- 访问 `www` 时正常返回网站。
+
+*2. 测试第二个 IP*
+
+```bash
+curl -I --resolve example.com:443:198.51.100.20 \
+  https://example.com/
+
+curl -I --resolve www.example.com:443:198.51.100.20 \
+  https://www.example.com/
+```
+
+假设结果为：
+
+```text
+curl: (28) Failed to connect to 198.51.100.20 port 443:
+Connection timed out
+```
+
+两个域名都失败了。
+
+完整结果就是：
+
+| 访问域名 | 绑定 IP | 结果 |
+|---|---:|---|
+| `example.com` | `192.0.2.10` | `301`，跳转至 `www` |
+| `www.example.com` | `192.0.2.10` | `200`，返回正确网站 |
+| `example.com` | `198.51.100.20` | 连接超时 |
+| `www.example.com` | `198.51.100.20` | 连接超时 |
+
+*3. 用 macOS hosts 模拟同一流程*
+
+先测试 `192.0.2.10`：
+
+```bash
+sudo nano /etc/hosts
+```
+
+加入：
+
+```text
+192.0.2.10 example.com
+192.0.2.10 www.example.com
+```
+
+刷新缓存：
+
+```bash
+sudo dscacheutil -flushcache
+sudo killall -HUP mDNSResponder
+```
+
+浏览器访问：
+
+```text
+https://example.com
+https://www.example.com
+```
+
+假设两个都能进入正确网站。
+
+然后把 hosts 改为：
+
+```text
+198.51.100.20 example.com
+198.51.100.20 www.example.com
+```
+
+刷新缓存后再次访问，假设浏览器一直等待，最后显示连接超时。
+
+*4. 这个失败能说明什么？*
+
+只能直接说明：
+
+> 当前机器无法直接通过 `198.51.100.20:443` 访问这两个域名。
+
+可能原因包括：
+
+- 该 IP 根本没有运行 HTTPS 服务；
+- 服务器或途中防火墙拦截了连接；
+- 它只允许 CDN 回源 IP 访问；
+- DNS 返回的是其他类型的服务入口；
+- 服务已经迁移，但旧 DNS 或缓存尚未更新；
+- 该 IP 只开放 HTTP，没有开放 HTTPS；
+- 存在地区、运营商或来源 IP 限制。
+
+所以不能直接写：
+
+```text
+198.51.100.20 不是源站
+```
+
+更严谨的结论是：
+
+```text
+198.51.100.20 的直接绑定验证失败，目前无法确认它是否为源站。
+```
+
+如果出现的不是超时，而是 `403`：
+
+```text
+HTTP/2 403 Forbidden
+```
+
+则说明连接和 HTTPS 已经建立，服务器也返回了响应，只是拒绝当前请求。这种情况反而比完全超时包含更多有效线索。
+
 ## 2. 漏洞回链：使用漏洞来查看真实IP
 
 > 有些漏洞会让服务器主动向外发起连接或输出自身信息，这时暴露出来的就是源站地址。理解这一点，也能明白这类漏洞为什么会削弱 CDN 的隐藏效果。
