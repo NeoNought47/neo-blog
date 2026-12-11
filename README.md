@@ -29,6 +29,36 @@ npm run new "文章标题"
 
 写完把 frontmatter 里的 `draft: true` 删掉，就会出现在正式站上。
 
+### 从 Obsidian 导入笔记
+
+```bash
+npm run import-obsidian -- "<笔记.md>" <slug> --date YYYY-MM-DD --posted YYYY-MM-DD
+```
+
+例如：
+
+```bash
+npm run import-obsidian -- "$HOME/Documents/NeosObsiRepo/xiaodisec 016：….md" xiaodi-security-016 --date 2026-11-17 --posted 2026-11-17
+```
+
+| 参数 | 说明 |
+|---|---|
+| `<笔记.md>` | Obsidian 笔记的完整路径，有空格要加引号 |
+| `<slug>` | 网址里用的名字，也是文章文件名 |
+| `--date` | 页面上显示的日期，建议每次都写 |
+| `--posted` | 只用来排首页侧栏「最近更新」，页面上不显示 |
+| `--force` | 同名文章已存在时要加，会整篇覆盖 |
+
+脚本会生成 `src/content/posts/<slug>.md`，把 `![[图片]]` 换成标准图片链接，图片复制到 `src/assets/posts/<slug>/`。
+
+导入后还要手动做：
+
+- 把 `titleEn` 里的 `TODO` 换成英文标题
+- 标题降一级（Obsidian 的 `#` 在网站上要写成 `##`，代码块里的不动）
+- 用 `--force` 重新导入时，网站版里单独加过的内容（比如标题下的 `> ` 说明）会被冲掉，要补回去
+
+详细说明见 `scripts/import-obsidian.md`。
+
 ### iPhone 的 HEIC 照片
 
 Astro 不认 `.heic`，而且不会报错，只会静默生成一个没有 `src` 的坏标签。
