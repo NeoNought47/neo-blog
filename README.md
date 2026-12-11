@@ -1,4 +1,4 @@
-# Neo's Blog
+# Neo's Blog (Buffet Infinity)
 
 Astro 静态博客。写 Markdown、放图片、推上去，就完事了。
 
@@ -8,7 +8,7 @@ Astro 静态博客。写 Markdown、放图片、推上去，就完事了。
 npm run dev
 ```
 
-开发服务器在 http://localhost:4321，改完文件自动刷新。**草稿只在 dev 下可见。**
+开发服务器在 http://localhost:4321 改完文件自动刷新。**草稿只在 dev 下可见。**
 
 ### 写一篇新文章
 
