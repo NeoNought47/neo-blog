@@ -507,6 +507,14 @@ phpinfo.php。里面的遗留信息 比如访问www.zoro9.com/phpinfo.php
 ![](../../assets/posts/xiaodi-security-016/Screenshot-2026-11-17-at-12.01.12-am.png)
 ![](../../assets/posts/xiaodi-security-016/Screenshot-2026-11-17-at-12.01.04-am.png)
 
+SMTP查找源IP例子：
+
+![](../../assets/posts/xiaodi-security-016/SMTP查找源IP例子-绑定邮箱.png)
+
+![](../../assets/posts/xiaodi-security-016/SMTP查找源IP例子-验证码邮件.png)
+
+![](../../assets/posts/xiaodi-security-016/SMTP查找源IP例子-邮件原文Received.png)
+
 ## 4. 接口探针：查询真实IP的网站
 
 > 这些平台积累了历史解析记录和全网扫描数据，能查到网站接入 CDN 之前的 IP，作为快速的第一步很省事。
