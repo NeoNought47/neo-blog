@@ -3,6 +3,7 @@ title: "xiaodisec 001：基础入门 - Web 演示源码、资源与工具箱"
 titleEn: "XiaoDi Security 001: Getting Started with Web Demo Source Code, Resources & Toolbox"
 date: 2026-07-24T09:00:00
 tags: ["Cybersecurity", "Learning Notes"]
+description: "从服务器环境搭建入手，梳理域名、目录、端口、中间件、数据库、源码结构和路由等 Web 应用基础。"
 ---
 
 <span class="post-note"><span class="i18n" data-lang="zh">课程为小迪安全官方 2024 年上传，本文为个人学习笔记。</span><span class="i18n" data-lang="en">Course published by XiaoDi Security in 2024. These are my personal study notes.</span></span>

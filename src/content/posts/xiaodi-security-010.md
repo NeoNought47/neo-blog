@@ -4,6 +4,7 @@ titleEn: "XiaoDi Security 010: Getting Started with HTTP Packets, Building Reque
 date: 2026-11-06
 posted: 2026-11-06
 tags: ["Cybersecurity", "Learning Notes"]
+description: "拆解 HTTP 请求与响应，使用 Burp 和 Postman 构造请求、修改请求头，并用状态码判断资源与测试结果。"
 ---
 
 <span class="post-note"><span class="i18n" data-lang="zh">课程为小迪安全官方 2024 年上传，本文为个人学习笔记。</span><span class="i18n" data-lang="en">Course published by XiaoDi Security in 2024. These are my personal study notes.</span></span>

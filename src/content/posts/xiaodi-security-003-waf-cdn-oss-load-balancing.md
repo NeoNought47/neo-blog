@@ -3,6 +3,7 @@ title: "xiaodisec 003：基础入门 - WAF、CDN、OSS、反向代理与负载�
 titleEn: "XiaoDi Security 003: Getting Started with WAF, CDN, OSS, Reverse Proxy & Load Balancing"
 date: 2026-07-24T11:00:00
 tags: ["Cybersecurity", "Learning Notes"]
+description: "讲清 WAF、CDN、对象存储、正反向代理和负载均衡的作用，以及它们如何改变网站访问与安全测试。"
 ---
 
 <span class="post-note"><span class="i18n" data-lang="zh">课程为小迪安全官方 2024 年上传，本文为个人学习笔记。</span><span class="i18n" data-lang="en">Course published by XiaoDi Security in 2024. These are my personal study notes.</span></span>

@@ -3,6 +3,7 @@ title: "xiaodisec 002：基础入门 - Web 架构、集成软件、Docker 与资
 titleEn: "XiaoDi Security 002: Getting Started with Web Architecture, Integrated Stacks, Docker & Resource Platforms"
 date: 2026-07-24T10:00:00
 tags: ["Cybersecurity", "Learning Notes"]
+description: "介绍常规、站库分离和前后端分离等 Web 架构，并认识 Docker 建站、集成环境及静态与伪静态。"
 ---
 
 <span class="post-note"><span class="i18n" data-lang="zh">课程为小迪安全官方 2024 年上传，本文为个人学习笔记。</span><span class="i18n" data-lang="en">Course published by XiaoDi Security in 2024. These are my personal study notes.</span></span>

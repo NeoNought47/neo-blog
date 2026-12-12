@@ -4,6 +4,7 @@ titleEn: "XiaoDi Security 015: Recon - Host Architecture, Honeypot Detection, WA
 date: 2026-11-15
 posted: 2026-11-15
 tags: ["Cybersecurity", "Learning Notes"]
+description: "通过端口扫描识别主机服务与架构，学习 WAF 和蜜罐的分类、工具检测、网络空间查询及人工判断。"
 ---
 
 <span class="post-note"><span class="i18n" data-lang="zh">课程为小迪安全官方 2024 年上传，本文为个人学习笔记。</span><span class="i18n" data-lang="en">Course published by XiaoDi Security in 2024. These are my personal study notes.</span></span>

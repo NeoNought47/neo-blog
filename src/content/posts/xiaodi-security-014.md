@@ -4,6 +4,7 @@ titleEn: "XiaoDi Security 014: Recon - JS Architecture, Framework Detection, Lea
 date: 2026-11-14
 posted: 2026-11-14
 tags: ["Cybersecurity", "Learning Notes"]
+description: "从 JS 框架识别和源码收集出发，使用浏览器、Burp、URLFinder、ffuf 等工具提取接口与敏感信息。"
 ---
 
 <span class="post-note"><span class="i18n" data-lang="zh">课程为小迪安全官方 2024 年上传，本文为个人学习笔记。</span><span class="i18n" data-lang="en">Course published by XiaoDi Security in 2024. These are my personal study notes.</span></span>

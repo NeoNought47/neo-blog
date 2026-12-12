@@ -4,6 +4,7 @@ titleEn: "XiaoDi Security 008: TODO"
 date: 2026-09-21
 posted: 2026-09-23
 tags: ["Cybersecurity", "Learning Notes"]
+description: "认识常见编码与加密、JSON/XML 传输格式、密码存储和代码混淆，建立算法识别与逆向保护的基础。"
 ---
 
 <span class="post-note"><span class="i18n" data-lang="zh">课程为小迪安全官方 2024 年上传，本文为个人学习笔记。</span><span class="i18n" data-lang="en">Course published by XiaoDi Security in 2024. These are my personal study notes.</span></span>

@@ -4,6 +4,7 @@ titleEn: "XiaoDi Security 011: Getting Started with ChatGPT, Signing Up, Securit
 date: 2026-11-07
 posted: 2026-11-07
 tags: ["Cybersecurity", "Learning Notes"]
+description: "一节已过时的 GPT-3.5 入门课，介绍当年的注册、提问方式，以及将 ChatGPT 用于安全学习和脚本辅助的思路。"
 ---
 
 <span class="post-note"><span class="i18n" data-lang="zh">课程为小迪安全官方 2024 年上传，本文为个人学习笔记。</span><span class="i18n" data-lang="en">Course published by XiaoDi Security in 2024. These are my personal study notes.</span></span>

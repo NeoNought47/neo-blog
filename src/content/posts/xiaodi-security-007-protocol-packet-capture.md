@@ -3,6 +3,7 @@ title: "xiaodisec 007：基础入门 - 抓包技术、全局协议、封包监�
 titleEn: "XiaoDi Security 007: Getting Started with Packet Capture, Non-HTTP Protocols, Packet Sniffing, NIC-Level Capture, Apps, Mini Programs & Desktop Software"
 date: 2026-09-01
 tags: ["Cybersecurity", "Learning Notes"]
+description: "对比代理抓包与网卡抓包，实战 Wireshark、科来和封包监听，处理非 HTTP 协议及数据包重放。"
 ---
 
 <span class="post-note"><span class="i18n" data-lang="zh">课程为小迪安全官方 2024 年上传，本文为个人学习笔记。</span><span class="i18n" data-lang="en">Course published by XiaoDi Security in 2024. These are my personal study notes.</span></span>

@@ -3,6 +3,7 @@ title: "xiaodisec 005：基础入门 - 反弹 Shell、无回显带外、正反�
 titleEn: "XiaoDi Security 005: Getting Started with Reverse Shells, Out-of-Band Exfiltration, Bind vs. Reverse Connections, Firewalls & File Transfer"
 date: 2026-08-09T10:00:00
 tags: ["Cybersecurity", "Learning Notes"]
+description: "通过 Bind/Reverse Shell 和 DNSLog 实验，理解正反向连接、无回显命令取证、防火墙限制与文件传输。"
 ---
 
 <span class="post-note"><span class="i18n" data-lang="zh">课程为小迪安全官方 2024 年上传，本文为个人学习笔记。</span><span class="i18n" data-lang="en">Course published by XiaoDi Security in 2024. These are my personal study notes.</span></span>

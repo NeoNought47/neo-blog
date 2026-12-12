@@ -4,6 +4,7 @@ titleEn: "XiaoDi Security 016: Recon - CDN Bypass, Business Deployment, Vulnerab
 date: 2026-11-17
 posted: 2026-11-17
 tags: ["Cybersecurity", "Learning Notes"]
+description: "围绕 CDN 真实源站发现，讲解配置差异、hosts 验证、SSRF 回链、邮件头、接口查询和全网扫描等思路。"
 ---
 
 <span class="post-note"><span class="i18n" data-lang="zh">课程为小迪安全官方 2024 年上传，本文为个人学习笔记。</span><span class="i18n" data-lang="en">Course published by XiaoDi Security in 2024. These are my personal study notes.</span></span>

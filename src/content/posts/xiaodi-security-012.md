@@ -4,6 +4,7 @@ titleEn: "XiaoDi Security 012: Recon - Web Apps, Company Assets, Fingerprinting,
 date: 2026-11-08
 posted: 2026-11-09
 tags: ["Cybersecurity", "Learning Notes"]
+description: "从企业备案和业务资产入手，学习域名、子域名、DNS、证书、IP 反查、指纹识别与威胁情报查询。"
 ---
 
 <span class="post-note"><span class="i18n" data-lang="zh">课程为小迪安全官方 2024 年上传，本文为个人学习笔记。</span><span class="i18n" data-lang="en">Course published by XiaoDi Security in 2024. These are my personal study notes.</span></span>

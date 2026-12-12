@@ -3,6 +3,7 @@ title: "xiaodisec 006：抓包技术&HTTPS协议&APP&小程序&PC应用&WEB&转�
 titleEn: "XiaoDi Security 006: Packet Capture"
 date: 2026-08-13T10:00:00
 tags: ["Cybersecurity", "Learning Notes"]
+description: "使用 Burp、Charles 和 Proxifier 抓取 Web、APP、小程序与 PC 客户端流量，涵盖证书、转发和常见排错。"
 ---
 
 <span class="post-note"><span class="i18n" data-lang="zh">课程为小迪安全官方 2024 年上传，本文为个人学习笔记。</span><span class="i18n" data-lang="en">Course published by XiaoDi Security in 2024. These are my personal study notes.</span></span>
