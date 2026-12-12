@@ -9,7 +9,7 @@
  *   2. 笔记里 ![[xxx.png]] 引用的图片复制到 src/assets/posts/<slug>/
  *      （先找笔记所在目录，找不到再在整个 vault 里按文件名找，和 Obsidian 的解析方式一致）
  *   3. ![[xxx.png]] 改写成 ![](../../assets/posts/<slug>/xxx.png)
- *   4. 顶部加 frontmatter 和课程来源说明
+ *   4. 顶部加网站 frontmatter 和课程来源说明；笔记属性里的标题、日期和摘要会保留
  *
  * 只动格式，不改正文内容。文件名里的空格换成 -，否则 Markdown 链接会断。
  */
@@ -99,10 +99,26 @@ function resolveImage(ref) {
 
 // ---------- 改写正文 ----------
 
-let body = fs.readFileSync(notePath, "utf8").replace(/\r\n/g, "\n");
+const raw = fs.readFileSync(notePath, "utf8").replace(/\r\n/g, "\n");
 
-// 笔记自己带的 frontmatter（Obsidian 属性）去掉，由脚本重新生成
-body = body.replace(/^---\n[\s\S]*?\n---\n/, "");
+// 读取需要带到网站上的 Obsidian 属性，再去掉原 frontmatter。
+// 这里只解析本脚本需要的简单标量，避免额外引入 YAML 依赖。
+const sourceMeta = {};
+const frontmatter = raw.match(/^---\n([\s\S]*?)\n---(?:\n|$)/);
+if (frontmatter) {
+  for (const line of frontmatter[1].split("\n")) {
+    const m = line.match(/^([A-Za-z][\w-]*):\s*(.*)$/);
+    if (!m) continue;
+    let value = m[2].trim();
+    if (value.startsWith('"') && value.endsWith('"')) {
+      try { value = JSON.parse(value); } catch { /* 保留原值，交给 Astro 校验 */ }
+    } else if (value.startsWith("'") && value.endsWith("'")) {
+      value = value.slice(1, -1).replace(/''/g, "'");
+    }
+    sourceMeta[m[1]] = value;
+  }
+}
+let body = frontmatter ? raw.slice(frontmatter[0].length) : raw;
 
 const copied = new Map(); // 原引用 -> 网站里的文件名
 const missing = [];
@@ -133,21 +149,23 @@ body = body.replace(/!\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|([^\]]*))?\]\]/g, (m, ref,
 
 // 「小迪安全 008-基础入门-算法分析&传输加密」→「xiaodisec 008：基础入门 - 算法分析、传输加密」
 const rawTitle = path.basename(notePath, ".md");
-let title = rawTitle;
+let title = sourceMeta.title || rawTitle;
 let num = null;
 const m = rawTitle.match(/^(?:(?:小迪安全|xiaodisec)\s*)?(\d{3})\s*[-：:]\s*(.+)$/);
-if (m) {
+if (m && !sourceMeta.title) {
   num = m[1];
   title = `xiaodisec ${num}：${m[2]
     .split(/\s*-\s*/)
     .map((s) => s.split(/\s*&\s*/).join("、"))
     .join(" - ")}`;
 }
-const titleEn = num ? `XiaoDi Security ${num}: TODO` : "TODO";
+const titleEn = sourceMeta.titleEn || (num ? `XiaoDi Security ${num}: TODO` : "TODO");
 
 // ---------- 写出 ----------
 
-const date = flags.date ?? new Date().toISOString().slice(0, 10);
+const date = flags.date ?? sourceMeta.date ?? new Date().toISOString().slice(0, 10);
+const posted = flags.posted ?? sourceMeta.posted;
+const description = sourceMeta.description;
 const q = (s) => `"${s.replace(/\\/g, "\\\\").replace(/"/g, '\\"')}"`;
 
 const front = [
@@ -155,8 +173,9 @@ const front = [
   `title: ${q(title)}`,
   `titleEn: ${q(titleEn)}`,
   `date: ${date}`,
-  ...(flags.posted ? [`posted: ${flags.posted}`] : []),
+  ...(posted ? [`posted: ${posted}`] : []),
   `tags: ["Cybersecurity", "Learning Notes"]`,
+  ...(description ? [`description: ${q(description)}`] : []),
   "---",
   "",
   `<span class="post-note"><span class="i18n" data-lang="zh">课程为小迪安全官方 2024 年上传，本文为个人学习笔记。</span><span class="i18n" data-lang="en">Course published by XiaoDi Security in 2024. These are my personal study notes.</span></span>`,

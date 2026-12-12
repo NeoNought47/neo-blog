@@ -25,6 +25,7 @@ const { Content } = await render(post);
 const { title, titleEn, date, tags, cover, description, draft, hasEnglish } = post.data;
 const d = formatDateBoth(date);
 const mins = readingTime(post.body ?? "");
+const showAbstract = post.id.startsWith("xiaodi-security-") && description;
 ---
 
 <Base title={title} description={description ?? title} progress>
@@ -52,6 +53,13 @@ const mins = readingTime(post.body ?? "");
     }
 
     <div class="prose page">
+      {
+        showAbstract && (
+          <div class="abstract">
+            <p>{description}</p>
+          </div>
+        )
+      }
       {
         hasEnglish && (
           <p class="langhint">
