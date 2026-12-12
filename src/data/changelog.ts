@@ -22,6 +22,24 @@ export const KIND_LABEL: Record<LogKind, { zh: string; en: string }> = {
 
 export const CHANGELOG: LogEntry[] = [
   {
+    date: "2026-12-11",
+    kind: "feature",
+    zh: {
+      title: "滚轮惯性",
+      items: [
+        "用滚轮滚动页面时不再一格一格地跳，而是带一点轻微的减速滑到位。",
+        "搜索结果、代码块、目录这些自己能滚的区域，以及打开弹窗时，仍然用浏览器原生滚动；系统开了「减少动态效果」时整个关掉。",
+      ],
+    },
+    en: {
+      title: "Wheel inertia",
+      items: [
+        "Scrolling with the mouse wheel now glides to a stop with a light ease instead of jumping one notch at a time.",
+        "Scrollable areas (search results, code blocks, the table of contents) and open dialogs keep native scrolling, and it switches off entirely under Reduce Motion.",
+      ],
+    },
+  },
+  {
     date: "2026-12-06",
     kind: "look",
     zh: {

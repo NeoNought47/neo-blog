@@ -626,6 +626,68 @@ const canonical = new URL(path, Astro.site);
         close();
         closeNote();
       });
+
+      // ---- 滚轮惯性 ----
+      // 滚轮每一格不再直接跳到位，而是记下目标位置，每帧追上剩余距离的一部分，
+      // 停下来时带一点点减速。EASE 越小越「滑」，0.2 左右惯性很轻。
+      // 以下情况交还给浏览器原生滚动：减少动态效果、按着 Ctrl/⌘ 缩放、横向滚动、
+      // 弹窗打开（body 被锁）、鼠标在一个自己能滚的区域里（搜索结果、代码块、目录等）。
+      (() => {
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        const EASE = 0.2;
+        const root = document.documentElement;
+        let target = window.scrollY;
+        let current = window.scrollY;
+        let running = false;
+
+        const maxY = () => root.scrollHeight - window.innerHeight;
+
+        const canScroll = (el: Element | null, dy: number) => {
+          for (; el && el !== document.body && el !== root; el = el.parentElement) {
+            const s = getComputedStyle(el);
+            if (!/(auto|scroll)/.test(s.overflowY)) continue;
+            if (el.scrollHeight <= el.clientHeight) continue;
+            if (dy < 0 ? el.scrollTop > 0 : el.scrollTop + el.clientHeight < el.scrollHeight - 1) return true;
+          }
+          return false;
+        };
+
+        const step = () => {
+          current += (target - current) * EASE;
+          if (Math.abs(target - current) < 0.5) current = target;
+          window.scrollTo({ top: current, behavior: "instant" as ScrollBehavior });
+          if (current !== target) requestAnimationFrame(step);
+          else running = false;
+        };
+
+        window.addEventListener(
+          "wheel",
+          (e) => {
+            if (e.defaultPrevented || e.ctrlKey || e.metaKey) return;
+            if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+            if (document.body.style.overflow === "hidden") return;
+            if (canScroll(e.target as Element, e.deltaY)) return;
+
+            let dy = e.deltaY;
+            if (e.deltaMode === 1) dy *= 16;
+            else if (e.deltaMode === 2) dy *= window.innerHeight;
+
+            e.preventDefault();
+            if (!running) target = current = window.scrollY;
+            target = Math.max(0, Math.min(maxY(), target + dy));
+            if (!running) {
+              running = true;
+              requestAnimationFrame(step);
+            }
+          },
+          { passive: false },
+        );
+
+        // 键盘、拖滚动条、点目录跳转这些非滚轮的滚动发生时，以实际位置为准
+        window.addEventListener("scroll", () => {
+          if (!running) target = current = window.scrollY;
+        }, { passive: true });
+      })();
     </script>
   </body>
 </html>
