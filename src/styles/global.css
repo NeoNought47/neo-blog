@@ -299,7 +299,7 @@ main {
   height: 62px;
 }
 
-/* Logo：握寿司图标（就是 favicon）+ 两行字，上面小号等宽 NEO'S，下面 Buffet Infinity */
+/* Logo：寿司 emoji 🍣 + 两行字，上面小号等宽 NEO'S，下面 Buffet Infinity */
 .nav__brand {
   display: flex;
   align-items: center;
@@ -1028,11 +1028,21 @@ main {
 }
 
 .side__avatar {
-  width: 76px;
-  height: 76px;
+  display: block;
+  width: fit-content;
   margin: 0 auto 0.9rem;
-  border-radius: 20px;
-  box-shadow: var(--shadow-md);
+  font-size: 4.2rem;
+  line-height: 1;
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  transform-origin: 50% 70%;
+  /* 跟导航栏的寿司一样一直抖，慢一点 */
+  animation: sushi-shake 1.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .side__avatar {
+    animation: none;
+  }
 }
 
 .side__name {

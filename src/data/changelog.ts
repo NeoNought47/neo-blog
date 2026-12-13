@@ -29,6 +29,7 @@ export const CHANGELOG: LogEntry[] = [
       items: [
         "导航栏的 Logo 换成寿司 emoji 🍣 加两行字：上面小号的 NEO'S，下面 Buffet Infinity。",
         "寿司一直在轻轻抖，鼠标放上去抖得更快；系统开了「减少动态效果」时不抖。",
+        "浏览器标签上的图标和首页个人卡片里的大图标也都换成了 🍣，卡片里那个也在抖。",
         "手机上导航放不下，只显示图标。",
       ],
     },
@@ -37,6 +38,7 @@ export const CHANGELOG: LogEntry[] = [
       items: [
         "The nav logo is now the sushi emoji 🍣 with a two-line wordmark (a small NEO'S over Buffet Infinity).",
         "The sushi wiggles constantly and faster on hover, and stays still under Reduce Motion.",
+        "The browser tab icon and the big icon on the home profile card are now 🍣 too, and the card one wiggles as well.",
         "On phones only the icon shows, to leave room for the nav links.",
       ],
     },
