@@ -1027,20 +1027,30 @@ main {
   text-align: center;
 }
 
+/* 头像框：圆角方块，框本身不动，里面的寿司一直抖 */
 .side__avatar {
-  display: block;
-  width: fit-content;
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
   margin: 0 auto 0.9rem;
-  font-size: 4.2rem;
+  border-radius: 22px;
+  background: var(--surface-hover);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-md), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.side__sushi {
+  display: block;
+  font-size: 3.1rem;
   line-height: 1;
   font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
   transform-origin: 50% 70%;
-  /* 跟导航栏的寿司一样一直抖，慢一点 */
   animation: sushi-shake 1.2s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .side__avatar {
+  .side__sushi {
     animation: none;
   }
 }
