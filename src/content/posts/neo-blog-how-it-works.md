@@ -91,7 +91,7 @@ Cloudflare 收到通知，拉取最新代码
    ↓
 分发到 Cloudflare 全球的边缘节点
    ↓
-访问 neo-blog.kaito-neyo.workers.dev 的人，从最近的节点拿到页面
+访问 buffetinfinity.neonoughtsblog.com 的人，从最近的节点拿到页面
 ```
 
 ### 3.3 整体网站链路

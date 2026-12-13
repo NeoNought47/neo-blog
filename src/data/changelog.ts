@@ -26,11 +26,17 @@ export const CHANGELOG: LogEntry[] = [
     kind: "infra",
     zh: {
       title: "买了一个域名",
-      items: ["今天注册了 neonoughtsblog.com，给 Buffet Infinity 准备了自己的网址。"],
+      items: [
+        "今天注册了 neonoughtsblog.com，给 Buffet Infinity 准备了自己的网址。",
+        "博客搬到 buffetinfinity.neonoughtsblog.com，旧的 workers.dev 地址关掉了。",
+      ],
     },
     en: {
       title: "Bought a domain",
-      items: ["Registered neonoughtsblog.com today to give Buffet Infinity its own address."],
+      items: [
+        "Registered neonoughtsblog.com today to give Buffet Infinity its own address.",
+        "The blog now lives at buffetinfinity.neonoughtsblog.com; the old workers.dev address is switched off.",
+      ],
     },
   },
   {
