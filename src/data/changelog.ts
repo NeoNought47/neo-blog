@@ -27,14 +27,16 @@ export const CHANGELOG: LogEntry[] = [
     zh: {
       title: "新 Logo",
       items: [
-        "导航栏的 Logo 换成握寿司图标加两行字：上面小号的 NEO'S，下面 Buffet Infinity，和浏览器标签上的图标是同一个形象。",
+        "导航栏的 Logo 换成寿司 emoji 🍣 加两行字：上面小号的 NEO'S，下面 Buffet Infinity。",
+        "寿司一直在轻轻抖，鼠标放上去抖得更快；系统开了「减少动态效果」时不抖。",
         "手机上导航放不下，只显示图标。",
       ],
     },
     en: {
       title: "New logo",
       items: [
-        "The nav logo is now the salmon nigiri icon with a two-line wordmark (a small NEO'S over Buffet Infinity), matching the browser tab icon.",
+        "The nav logo is now the sushi emoji 🍣 with a two-line wordmark (a small NEO'S over Buffet Infinity).",
+        "The sushi wiggles constantly and faster on hover, and stays still under Reduce Motion.",
         "On phones only the icon shows, to leave room for the nav links.",
       ],
     },
