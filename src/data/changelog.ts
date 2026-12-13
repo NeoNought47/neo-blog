@@ -22,6 +22,18 @@ export const KIND_LABEL: Record<LogKind, { zh: string; en: string }> = {
 
 export const CHANGELOG: LogEntry[] = [
   {
+    date: "2026-12-12",
+    kind: "infra",
+    zh: {
+      title: "买了一个域名",
+      items: ["今天注册了 neonoughtsblog.com，给 Buffet Infinity 准备了自己的网址。"],
+    },
+    en: {
+      title: "Bought a domain",
+      items: ["Registered neonoughtsblog.com today to give Buffet Infinity its own address."],
+    },
+  },
+  {
     date: "2026-12-11",
     kind: "feature",
     zh: {

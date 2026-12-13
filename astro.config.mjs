@@ -7,7 +7,7 @@ import remarkMark from "./src/plugins/remark-mark.mjs";
 // 绑定自定义域名后把这里改掉，RSS 和 sitemap 的绝对链接都取自它。
 // 注意 neo-blog.pages.dev 是别人的站，不要填那个。
 export default defineConfig({
-  site: "https://neo-blog.kaito-neyo.workers.dev",
+  site: "https://buffetinfinity.neonoughtsblog.com",
 
   // 必须显式声明静态模式。Cloudflare 的构建环境会把项目当成服务端模式，
   // 结果 HTML 里留下 /_image?href=... 这种运行时图片接口地址，
