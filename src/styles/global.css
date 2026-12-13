@@ -1799,7 +1799,8 @@ a.catbar__item:hover {
   background: var(--surface);
   box-shadow: var(--gloss);
   backdrop-filter: blur(10px) saturate(160%);
-  transition: all 0.25s var(--ease);
+  transition: color 0.35s ease, border-color 0.35s ease, background-color 0.35s ease,
+    box-shadow 0.35s ease;
 }
 
 a.tag:hover {
@@ -3330,6 +3331,13 @@ html.js .reveal {
 html.js .reveal.in {
   opacity: 1;
   transform: none;
+}
+
+/* 标签页的标签同时带 .reveal，上面那条 transition 会盖掉 .tag 自己的颜色过渡，
+   鼠标移上去就会一下子变色。这里把两组过渡合在一起。 */
+html.js .tag.reveal {
+  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease), color 0.35s ease,
+    border-color 0.35s ease, background-color 0.35s ease, box-shadow 0.35s ease;
 }
 
 /* ---------- 17b. 卡片跟着光标倾斜，学 Balatro 的小丑牌 ----------

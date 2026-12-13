@@ -25,6 +25,18 @@ export const CHANGELOG: LogEntry[] = [
     date: "2026-12-13",
     kind: "look",
     zh: {
+      title: "标签悬停渐变",
+      items: ["标签页里鼠标移到标签上、或者在标签之间移动时，高亮颜色不再一下子切换，而是在 0.35 秒内渐渐变过去。"],
+    },
+    en: {
+      title: "Softer tag hover",
+      items: ["On the tags page, the hover highlight now fades in and out over 0.35s instead of snapping."],
+    },
+  },
+  {
+    date: "2026-12-13",
+    kind: "look",
+    zh: {
       title: "新 Logo",
       items: [
         "导航栏的 Logo 换成寿司 emoji 🍣 加两行字：上面小号的 NEO'S，下面 Buffet Infinity。",
