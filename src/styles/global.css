@@ -1208,7 +1208,8 @@ a.side__stat:hover span {
   gap: 0.75rem;
   align-items: center;
   padding: 0.7rem 1.4rem;
-  transition: background-color 0.25s var(--ease);
+  /* 和标签、归档一样用 0.35s 线性一点的 ease；--ease 起步太猛，0.25s 看着像瞬间切换 */
+  transition: background-color 0.35s ease;
 }
 
 .recent__item + .recent__item {
@@ -1258,7 +1259,7 @@ a.side__stat:hover span {
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
-  transition: color 0.25s var(--ease);
+  transition: color 0.35s ease;
 }
 
 .recent__item:hover .recent__title {

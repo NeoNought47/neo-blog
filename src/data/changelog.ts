@@ -25,17 +25,19 @@ export const CHANGELOG: LogEntry[] = [
     date: "2026-12-13",
     kind: "look",
     zh: {
-      title: "标签和归档悬停渐变",
+      title: "悬停效果改成渐变",
       items: [
         "标签页里鼠标移到标签上、或者在标签之间移动时，高亮颜色不再一下子切换，而是在 0.35 秒内渐渐变过去。",
         "归档页同理：鼠标移到某一行时，底色和往右挪的那一下也是慢慢过渡的。",
+        "首页侧栏「最近更新」也一样，悬停的底色和标题变色都改成 0.35 秒渐变。",
       ],
     },
     en: {
-      title: "Softer tag and archive hover",
+      title: "Softer hover effects",
       items: [
         "On the tags page, the hover highlight now fades in and out over 0.35s instead of snapping.",
         "Same for archive rows: the background and the slight slide to the right now ease in.",
+        "The home sidebar's Recent list now fades its hover background and title color over 0.35s too.",
       ],
     },
   },
