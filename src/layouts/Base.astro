@@ -68,7 +68,13 @@ const canonical = new URL(path, Astro.site);
 
     <header class="nav" id="nav">
       <nav class="nav__inner page" aria-label="主导航">
-        <a class="nav__brand" href="/" set:html={SITE.brand} />
+        <a class="nav__brand" href="/" aria-label="Neo's Buffet Infinity">
+          <img class="nav__logo" src="/favicon.svg" alt="" width="34" height="34" />
+          <span class="nav__wordmark">
+            <span class="nav__neos">Neo's</span>
+            <span class="nav__title">Buffet <em>Infinity</em></span>
+          </span>
+        </a>
         {
           SITE.nav.map((item) => (
             <a

@@ -22,6 +22,24 @@ export const KIND_LABEL: Record<LogKind, { zh: string; en: string }> = {
 
 export const CHANGELOG: LogEntry[] = [
   {
+    date: "2026-12-13",
+    kind: "look",
+    zh: {
+      title: "新 Logo",
+      items: [
+        "导航栏的 Logo 换成握寿司图标加两行字：上面小号的 NEO'S，下面 Buffet Infinity，和浏览器标签上的图标是同一个形象。",
+        "手机上导航放不下，只显示图标。",
+      ],
+    },
+    en: {
+      title: "New logo",
+      items: [
+        "The nav logo is now the salmon nigiri icon with a two-line wordmark (a small NEO'S over Buffet Infinity), matching the browser tab icon.",
+        "On phones only the icon shows, to leave room for the nav links.",
+      ],
+    },
+  },
+  {
     date: "2026-12-12",
     kind: "infra",
     zh: {
