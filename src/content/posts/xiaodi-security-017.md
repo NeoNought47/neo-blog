@@ -79,11 +79,11 @@ Java对象转换JSON自己写很麻烦，一般都使用Fastjson组件
 
 ## 2.2 Shiro
 
-Shiro - 身份验证 用于登陆
+Shiro - 身份验证 用于登录
 - 请求包的cookie中存在rememberMe字段。
-- 返回包中存在set-Cookie: remeberMe=deleteMe。
+- 返回包中存在set-Cookie: rememberMe=deleteMe。
 - 请求包中存在rememberMe=x时，响应包中存在rememberMe=deleteMe。
-- 有时候服务器不会主动返回remeberMe=deleteMe，直接发包即可，将Cookie内容改为remember Me=1，若相应包有rememberMe=deleteMe，则基本可以确定网站apache shiro搭建的。
+- 有时候服务器不会主动返回rememberMe=deleteMe，直接发包即可，将Cookie内容改为rememberMe=1，若响应包有rememberMe=deleteMe，则基本可以确定网站apache shiro搭建的。
 
 ![](../../assets/posts/xiaodi-security-017/Screenshot-2026-12-13-at-11.49.17-pm.png)
 
@@ -116,7 +116,7 @@ js 框架（爬取更多的js从里面筛选URL或敏感泄漏key等）也是可
 
 ## 3.3 组件
 
-java居多，常见有过安全漏洞组件（shiro solr log4j sprintboot等）
+java居多，常见有过安全漏洞组件（shiro solr log4j springboot等）
 
 ## 3.4 框架
 
